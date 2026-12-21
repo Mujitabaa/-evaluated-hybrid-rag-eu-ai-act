@@ -20,3 +20,9 @@ build/
 .DS_Store
 # Editor settings
 .vscode/
+
+# Raw and processed datasets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
