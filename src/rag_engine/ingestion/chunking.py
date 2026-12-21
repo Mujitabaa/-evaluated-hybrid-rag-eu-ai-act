@@ -14,7 +14,10 @@ def load_tokenizer(model_id: str = MODEL_ID):
     config["truncation"] = None
     config["padding"] = None
 
-    tokenizer = Tokenizer.from_str(json.dumps(config)).compile()
+    tokenizer = Tokenizer.from_str(json.dumps(config))
+
+    if hasattr(tokenizer, "compile"):
+        tokenizer = tokenizer.compile()
 
     path = hf_hub_download(model_id, "sentence_bert_config.json")
     model_config = json.loads(Path(path).read_text())
