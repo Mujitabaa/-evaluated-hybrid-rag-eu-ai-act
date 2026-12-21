@@ -48,3 +48,50 @@ def search(query: str, limit: int = 10) -> list[dict]:
         return search_exact_reference(query, limit)
 
     return search_lexical(query, limit)
+
+def search_lexical_relaxed(query: str, limit: int = 10) -> list[dict]:
+    sql = """
+        WITH q AS (
+            SELECT replace(
+                plainto_tsquery('english', %s)::text, ' & ', ' | '
+            )::tsquery AS terms
+        )
+        SELECT chunk_id, content, source_url, section_type,
+               ts_rank_cd(search_vector, q.terms) AS score
+        FROM chunks CROSS JOIN q
+        WHERE search_vector @@ q.terms
+        ORDER BY score DESC, chunk_id
+        LIMIT %s
+    """
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cursor:
+            cursor.execute(sql, (query, limit))
+            return cursor.fetchall()
+
+def search_lexical_idf(query: str, limit: int = 10) -> list[dict]:
+    sql = """
+        WITH terms AS (
+            SELECT unnest(tsvector_to_array(
+                to_tsvector('english', %s)
+            )) AS word
+        ), weights AS (
+            SELECT word, ln(
+                (SELECT COUNT(*) + 1 FROM chunks)::float / (ndoc + 1)
+            ) + 1 AS weight
+            FROM ts_stat('SELECT search_vector FROM chunks')
+            JOIN terms USING (word)
+        )
+        SELECT c.chunk_id, c.content, c.source_url, c.section_type,
+               SUM(w.weight) AS score
+        FROM chunks c
+        JOIN weights w ON w.word = ANY(tsvector_to_array(c.search_vector))
+        GROUP BY c.id
+        ORDER BY score DESC, c.chunk_id
+        LIMIT %s
+    """
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cursor:
+            cursor.execute(sql, (query, limit))
+            return cursor.fetchall()

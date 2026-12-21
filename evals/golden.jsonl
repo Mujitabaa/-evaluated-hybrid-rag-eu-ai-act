@@ -1,0 +1,25 @@
+{"id":"q001","query":"Article 4a","category":"exact_reference","answerable":true,"relevance":{"02024R1689-20260727:art_4a_p1:part_1":2,"02024R1689-20260727:art_4a_p1:part_2":2,"02024R1689-20260727:art_4a_p2":2,"02024R1689-20260727:art_4a_u1":2}}
+{"id":"q002","query":"Annex III","category":"exact_reference","answerable":true,"relevance":{"02024R1689-20260727:anx_III_g1":2,"02024R1689-20260727:anx_III_g2":2,"02024R1689-20260727:anx_III_g3":2,"02024R1689-20260727:anx_III_g4":2,"02024R1689-20260727:anx_III_g5":2,"02024R1689-20260727:anx_III_g6:part_1":2,"02024R1689-20260727:anx_III_g6:part_2":2,"02024R1689-20260727:anx_III_g7:part_1":2,"02024R1689-20260727:anx_III_g7:part_2":2,"02024R1689-20260727:anx_III_g8":2,"02024R1689-20260727:anx_III_u1":2}}
+{"id":"q003","query":"What term describes software that can infer outputs from inputs and operate with some independence?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_3_d1":2}}
+{"id":"q004","query":"What concept combines how likely damage is with how serious that damage would be?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_3_d2":2}}
+{"id":"q005","query":"What is the defined role of a business that commissions an AI product and releases it under its own brand?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_3_d3":2}}
+{"id":"q006","query":"What is the defined role of an organization that operates an AI tool in its own professional work?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_3_d4":2}}
+{"id":"q007","query":"Article 9999","category":"unanswerable","answerable":false,"relevance":{}}
+{"id":"q008","query":"How do I make homemade pizza dough?","category":"unanswerable","answerable":false,"relevance":{}}
+{"id":"q009","query":"How many AI systems did Berlin startups deploy last month?","category":"unanswerable","answerable":false,"relevance":{}}
+{"id":"q010","query":"What process must be set up and kept on record to manage potential harm from high-risk AI?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_9_p1":2}}
+{"id":"q011","query":"What are the overarching goals of the regulation regarding innovation, the European market and protection of human rights?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_1_p1":2}}
+{"id":"q012","query":"When can an assessment organization be presumed to satisfy the requirements for notified bodies?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_32_u1":2}}
+{"id":"q013","query":"Which high-risk category covers AI safety components used in water, electricity and gas supply networks?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:anx_III_g2":2}}
+{"id":"q014","query":"Who is allowed to raise concerns with the relevant watchdog about a suspected breach of the regulation?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_85_u1":2}}
+{"id":"q015","query":"What happens to complaints after they have been submitted to the market watchdog?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_85_u2":2,"02024R1689-20260727:art_85_u1":1}}
+{"id":"q016","query":"Which EU directive protects whistleblowers reporting violations of the AI Act?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_87_u1":2}}
+{"id":"q017","query":"Which provision governs procedural protections for organizations supplying general-purpose AI models?","category":"paraphrase","answerable":true,"relevance":{"02024R1689-20260727:art_94_u1":2}}
+{"id":"q018","query":"Article 32","category":"exact_reference","answerable":true,"relevance":{"02024R1689-20260727:art_32_u1":2}}
+{"id":"q019","query":"Article 85","category":"exact_reference","answerable":true,"relevance":{"02024R1689-20260727:art_85_u1":2,"02024R1689-20260727:art_85_u2":2}}
+{"id":"q020","query":"Article 87","category":"exact_reference","answerable":true,"relevance":{"02024R1689-20260727:art_87_u1":2}}
+{"id":"q021","query":"Annex XX","category":"unanswerable","answerable":false,"relevance":{}}
+{"id":"q022","query":"What is the current number of high-risk AI systems registered in the EU database?","category":"unanswerable","answerable":false,"relevance":{}}
+{"id":"q023","query":"What was the exact cost of the latest conformity assessment for my company's AI system?","category":"unanswerable","answerable":false,"relevance":{}}
+{"id":"q024","query":"How do I reverse a linked list in Python?","category":"unanswerable","answerable":false,"relevance":{}}
+{"id":"q025","query":"What was the measured accuracy of my employer's AI system during its latest safety audit?","category":"unanswerable","answerable":false,"relevance":{}}

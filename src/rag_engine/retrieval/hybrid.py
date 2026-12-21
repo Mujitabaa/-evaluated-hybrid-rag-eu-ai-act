@@ -7,9 +7,10 @@ from rag_engine.retrieval.lexical import search_exact_reference
 def search_hybrid(
     query: str,
     limit: int = 10,
-    candidate_limit: int = 30
+    candidate_limit: int = 30,
+    lexical_retrieve=search_lexical
 ) -> list[dict]:
-    lexical = search_lexical(query, limit=candidate_limit)
+    lexical = lexical_retrieve(query, limit=candidate_limit)
     semantic = search_semantic(query, limit=candidate_limit)
 
     fused = reciprocal_rank_fusion([lexical, semantic])
