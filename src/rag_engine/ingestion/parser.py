@@ -60,9 +60,16 @@ def extract_paragraphs(article: Tag) -> list[dict]:
         content = marker.parent.get_text(" ", strip=True)
         content = content.removeprefix(number).strip()
 
+        blocks = extract_paragraph_blocks(marker)
+        reconstructed = " ".join(b["content"] for b in blocks)
+
+        if reconstructed != normalize_whitespace(content):
+            blocks = []
+
         paragraphs.append({
             "paragraph": number.rstrip("."),
-            "content": content
+            "content": content,
+            "blocks": blocks
         })
 
     return paragraphs
@@ -331,3 +338,71 @@ def build_document_chunks(
                 })
 
     return chunks
+
+def build_recital_chunks(
+    soup: BeautifulSoup, document_id: str, source_url: str
+) -> list[dict]:
+    chunks = []
+
+    for recital in soup.select('[id^="rct_"]'):
+        recital_id = recital["id"]
+        number = recital_id.removeprefix("rct_")
+        text = normalize_whitespace(recital.get_text(" ", strip=True))
+        marker = f"({number})"
+
+        if not text.startswith(marker):
+            raise ValueError(f"Unexpected recital format: {recital_id}")
+
+        chunks.append({
+            "chunk_id": f"{document_id}:{recital_id}",
+            "document_id": document_id,
+            "section_type": "recital",
+            "recital_number": number,
+            "content": text.removeprefix(marker).strip(),
+            "source_url": f"{source_url}#{recital_id}"
+        })
+
+    return chunks
+
+def extract_paragraph_subpoints(marker: Tag) -> list[dict]:
+    items = []
+    body = marker.parent.find(
+        "div", class_="inline-element", recursive=False
+    )
+
+    if body is None:
+        return items
+
+    for item in body.find_all("div", class_="grid-container", recursive=False):
+        label = item.select_one(".grid-list-column-1")
+        content = item.select_one(".grid-list-column-2")
+
+        if label is not None and content is not None:
+            items.append({
+                "subpoint": label.get_text(strip=True).strip("()"),
+                "content": normalize_whitespace(content.get_text(" ", strip=True))
+            })
+
+    return items
+
+def extract_paragraph_blocks(marker: Tag) -> list[dict]:
+    blocks = []
+    body = marker.parent.find(
+        "div", class_="inline-element", recursive=False
+    )
+
+    if body is None:
+        return blocks
+
+    for child in body.find_all(recursive=False):
+        text = normalize_whitespace(child.get_text(" ", strip=True))
+        classes = child.get("class", [])
+
+        if text:
+            blocks.append({
+                "position": len(blocks) + 1,
+                "kind": "amendment" if "modref" in classes else "text",
+                "content": text
+            })
+
+    return blocks
