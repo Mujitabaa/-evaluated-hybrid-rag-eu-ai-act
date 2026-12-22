@@ -1,0 +1,62 @@
+name: ActLens CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: rag_user
+          POSTGRES_PASSWORD: test-password
+          POSTGRES_DB: rag_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rag_user -d rag_test_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.14.0"
+
+
+      - name: Initialize database schema
+        run: |
+          docker exec -i ${{ job.services.postgres.id }} \
+            psql -U rag_user -d rag_test_db -v ON_ERROR_STOP=1 \
+            < docker/init/01_extensions.sql
+
+          docker exec -i ${{ job.services.postgres.id }} \
+            psql -U rag_user -d rag_test_db -v ON_ERROR_STOP=1 \
+            < docker/init/02_schema.sql
+
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Run regression tests
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: "5432"
+          POSTGRES_USER: rag_user
+          POSTGRES_PASSWORD: test-password
+          POSTGRES_DB: rag_test_db
+          RUN_DB_TESTS: "1"
+        run: uv run --locked pytest -q
