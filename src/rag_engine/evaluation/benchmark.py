@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from functools import partial
-
+from rag_engine.retrieval.reranker import search_reranked
 from rag_engine.evaluation.runner import evaluate_dataset, summarize
 from rag_engine.retrieval.lexical import (
     search_lexical,
@@ -25,7 +25,12 @@ def main() -> None:
             search_hybrid,
             lexical_retrieve=search_lexical_idf
         ),
-        "Routed Hybrid": search
+        "Routed Hybrid": search,
+        "Hybrid RRF + Reranker": search_reranked,
+        "Routed Hybrid + Reranker": partial(
+            search,
+            retrieve=search_reranked
+        )
     }
 
     for name, retrieve in methods.items():

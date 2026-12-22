@@ -17,10 +17,14 @@ def search_hybrid(
 
     return fused[:limit]
 
-def search(query: str, limit: int = 10) -> list[dict]:
+def search(
+    query: str,
+    limit: int = 10,
+    retrieve=search_hybrid
+) -> list[dict]:
     pattern = r"article\s+\d+[a-z]?|annex\s+[ivxlcdm]+"
 
     if re.fullmatch(pattern, query.strip(), re.I):
         return search_exact_reference(query, limit=limit)
 
-    return search_hybrid(query, limit=limit)
+    return retrieve(query, limit=limit)

@@ -13,5 +13,24 @@ services:
       - ./docker/init:/docker-entrypoint-initdb.d:ro
     mem_limit: 1g
 
+  api:
+    build: .
+    image: actlens-api:cpu
+    container_name: actlens-api
+    depends_on:
+      - postgres
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: qwen2.5-coder:3b
+      HF_HOME: /models/hf
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - model_cache:/models/hf
+    mem_limit: 2g
+
 volumes:
   postgres_data:
+  model_cache:
