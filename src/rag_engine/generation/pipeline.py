@@ -21,7 +21,12 @@ def answer_question(query: str, generate=generate_draft) -> dict:
                 citation_ids=[c["chunk_id"] for c in evidence]
             )
         else:
-            draft = generate(build_prompt(query, evidence))
+            allowed_ids = [c["chunk_id"] for c in evidence]
+
+            draft = generate(
+                build_prompt(query, evidence),
+                allowed_ids=allowed_ids
+            )
 
         citations = resolve_citations(draft, evidence)
 
