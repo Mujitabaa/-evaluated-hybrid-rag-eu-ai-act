@@ -16,7 +16,7 @@ retrieval quality, grounded generation, and automated evaluation.
 - Hybrid PostgreSQL full-text and pgvector semantic retrieval.
 - Reciprocal Rank Fusion and cross-encoder reranking.
 - Constrained citation generation and confidence-based abstention.
-- FastAPI, Docker, 30 automated tests and GitHub Actions CI.
+- Responsive web interface, FastAPI, Docker, 33 automated tests and GitHub Actions CI.
 - Reproducible retrieval and generation evaluation benchmarks.
 
 ## System Architecture
@@ -218,6 +218,26 @@ docker compose up -d --build api
 
 Interactive API documentation: [Swagger UI](http://127.0.0.1:8000/docs).
 
+### Web interface
+
+Once the Docker Compose services are running, open
+[ActLens AI](http://127.0.0.1:8000/) in your browser.
+
+The interface supports:
+
+- Natural-language questions and exact legal references.
+- Progressive answer rendering and animated loading feedback.
+- Expandable evidence passages with official EUR-Lex links.
+- Explicit refusal messages for unsupported questions.
+- Suggested research questions.
+- Responsive, accessible dark-themed design.
+
+The frontend uses HTML, CSS and JavaScript served directly by
+FastAPI, without requiring a separate frontend server.
+
+Answer animations display completed, validated responses rather
+than streaming unvalidated model output.
+
 ### Example request
 
 ```bash
@@ -276,7 +296,7 @@ docker compose exec -T postgres psql -U rag_user -d rag_test_db \
 RUN_DB_TESTS=1 uv run --locked pytest -q
 ```
 
-The full suite contains 30 automated tests, covering retrieval,
+The full suite contains 33 automated tests, covering retrieval,
 ranking metrics, grounding, API validation and database integration.
 
 GitHub Actions runs the suite in an isolated Linux environment.
@@ -304,7 +324,7 @@ Full-corpus quality regression checks run locally.
 - Train and evaluate an ML-based abstention classifier.
 - Add German-language and cross-lingual retrieval support.
 - Automate source updates and document version tracking.
-- Build an accessible user-facing research interface.
+- Add automated browser-level interaction tests and further accessibility improvements.
 
 ## Disclaimer
 

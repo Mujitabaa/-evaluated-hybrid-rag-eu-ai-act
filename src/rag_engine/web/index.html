@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ActLens AI | EU AI Act Research</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>ActLens AI</h1>
+        <p>Evidence-grounded research for the EU AI Act</p>
+    </header>
+
+    <main>
+        <section id="research-panel">
+            <h2>Explore the EU AI Act</h2>
+            <p>Ask a question or search for a specific legal provision.</p>
+
+            <form id="question-form">
+                <label for="query">Your research question</label>
+
+                <textarea id="query" name="query" placeholder="What are the obligations for high-risk AI systems?"
+                    rows="4" maxlength="500" required></textarea>
+
+                <button type="submit" id="submit-button">
+                    Ask ActLens
+                </button>
+            </form>
+            <div id="suggested-questions">
+                <button type="button" class="suggestion" data-query="Article 9">
+                    Article 9
+                </button>
+
+                <button type="button" class="suggestion"
+                    data-query="Which high-risk category covers AI safety components used in water, electricity and gas supply networks?">
+                    High-risk AI
+                </button>
+
+                <button type="button" class="suggestion"
+                    data-query="Which EU directive protects whistleblowers reporting violations of the AI Act?">
+                    Whistleblower protection
+                </button>
+            </div>
+        </section>
+
+        <section id="results-panel" hidden>
+            <p id="status-message" role="status" aria-live="polite"></p>
+
+            <article id="answer-card" hidden>
+                <h2>Answer</h2>
+                <div id="answer-text"></div>
+            </article>
+
+            <section id="citations-panel" hidden>
+                <h2>Supporting sources</h2>
+                <div id="citation-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        Research assistance only. Not legal advice.
+    </footer>
+</body>
+
+</html>
