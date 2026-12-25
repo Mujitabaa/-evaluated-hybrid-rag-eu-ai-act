@@ -11,25 +11,62 @@
 
 <body>
     <header>
-        <h1>ActLens AI</h1>
-        <p>Evidence-grounded research for the EU AI Act</p>
+        <div class="brand">
+            <h1>ActLens AI</h1>
+            <p>Evidence-grounded research for the EU AI Act</p>
+        </div>
+
+        <button type="button" id="new-chat-button" disabled>
+            + New chat
+        </button>
     </header>
 
     <main>
-        <section id="research-panel">
-            <h2>Explore the EU AI Act</h2>
-            <p>Ask a question or search for a specific legal provision.</p>
+        <div id="conversation" role="region" aria-label="Research conversation" tabindex="0">
 
+            <section id="welcome-panel">
+                <h2>Explore the EU AI Act</h2>
+                <p>Ask a question or search for a specific legal provision.</p>
+            </section>
+
+            <section id="chat-history" aria-label="Conversation history"></section>
+
+            <section id="results-panel" hidden>
+                <p id="status-message" role="status" aria-live="polite"></p>
+
+                <article id="answer-card" hidden>
+                    <h2>Answer</h2>
+                    <div id="answer-text"></div>
+                </article>
+
+                <section id="citations-panel" hidden>
+                    <h2>Supporting sources</h2>
+                    <div id="citation-list"></div>
+                </section>
+            </section>
+
+        </div>
+
+        <section id="research-panel">
             <form id="question-form">
                 <label for="query">Your research question</label>
 
-                <textarea id="query" name="query" placeholder="What are the obligations for high-risk AI systems?"
-                    rows="4" maxlength="500" required></textarea>
+                <div class="composer-row">
+                    <textarea
+                        id="query"
+                        name="query"
+                        placeholder="Ask about the EU AI Act..."
+                        rows="2"
+                        maxlength="500"
+                        required
+                    ></textarea>
 
-                <button type="submit" id="submit-button">
-                    Ask ActLens
-                </button>
+                    <button type="submit" id="submit-button">
+                        Ask ActLens
+                    </button>
+                </div>
             </form>
+
             <div id="suggested-questions">
                 <button type="button" class="suggestion" data-query="Article 9">
                     Article 9
@@ -47,19 +84,6 @@
             </div>
         </section>
 
-        <section id="results-panel" hidden>
-            <p id="status-message" role="status" aria-live="polite"></p>
-
-            <article id="answer-card" hidden>
-                <h2>Answer</h2>
-                <div id="answer-text"></div>
-            </article>
-
-            <section id="citations-panel" hidden>
-                <h2>Supporting sources</h2>
-                <div id="citation-list"></div>
-            </section>
-        </section>
     </main>
 
     <footer>

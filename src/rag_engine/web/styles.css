@@ -12,20 +12,37 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background: var(--background);
     color: var(--text);
     line-height: 1.6;
 }
 
+/* Header */
+
 header {
-    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding: 18px 32px;
     border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    min-width: 0;
 }
 
 header h1 {
@@ -38,46 +55,235 @@ header h1 {
 header p {
     margin: 4px 0 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
+
+#new-chat-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    padding: 9px 18px;
+    font: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#new-chat-button:hover:not(:disabled) {
+    background: var(--surface);
+}
+
+#new-chat-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Main application layout */
 
 main {
     width: 100%;
-    max-width: 800px;
-    margin: 80px auto;
+    max-width: 900px;
+    margin: 0 auto;
     padding: 0 24px;
     flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-#research-panel h2 {
+/* Independent conversation scrolling */
+
+#conversation {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    padding: 28px 8px;
+}
+
+#conversation > * {
+    flex-shrink: 0;
+}
+
+/* Welcome screen */
+
+#welcome-panel {
+    margin: auto 0;
+    padding: 24px 12px;
+    text-align: center;
+}
+
+#welcome-panel h2 {
     margin: 0;
     font-size: clamp(26px, 5vw, 36px);
     font-weight: 500;
     letter-spacing: -1px;
-    text-align: center;
 }
 
-#research-panel > p {
+#welcome-panel p {
+    margin: 12px 0 0;
     color: var(--muted);
-    text-align: center;
-    margin: 12px 0 32px;
+    font-size: 15px;
 }
 
-footer {
-    padding: 20px;
-    text-align: center;
+main:has(.chat-turn) #welcome-panel,
+main:has(.chat-turn) #suggested-questions {
+    display: none;
+}
+
+/* Conversation history */
+
+#chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.chat-turn {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.chat-question {
+    align-self: flex-end;
+    max-width: 85%;
+    margin: 0;
+    padding: 14px 20px;
+    background: #303137;
+    color: var(--text);
+    border-radius: 22px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Answer and loading state */
+
+:is(#results-panel, .results-panel) {
+    margin-top: 20px;
+}
+
+.chat-turn .results-panel {
+    margin-top: 0;
+}
+
+:is(#status-message, .status-message) {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
+    padding: 4px 12px;
+}
+
+:is(#status-message, .status-message):empty {
+    display: none;
+}
+
+:is(#answer-card, .answer-card) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+}
+
+:is(#answer-card, .answer-card) h2,
+:is(#citations-panel, .citations-panel) h2 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+:is(#answer-text, .answer-text) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+/* Animated loading dots */
+
+#status-message.is-loading::after {
+    content: "";
+    display: inline-block;
+    width: 1.5em;
+    text-align: left;
+    animation: loading-dots 1.5s steps(1) infinite;
+}
+
+@keyframes loading-dots {
+    0% {
+        content: "";
+    }
+
+    25% {
+        content: ".";
+    }
+
+    50% {
+        content: "..";
+    }
+
+    75% {
+        content: "...";
+    }
+}
+
+/* Supporting citations */
+
+:is(#citations-panel, .citations-panel) {
+    margin-top: 20px;
+}
+
+.citation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+}
+
+.citation-card summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.citation-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.citation-card a {
+    color: var(--primary);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.citation-card a:hover {
+    text-decoration: underline;
+}
+
+/* Persistent question composer */
+
+#research-panel {
+    flex-shrink: 0;
+    background: var(--background);
+    padding: 12px 0 0;
 }
 
 #question-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 28px;
-    padding: 20px;
+    border-radius: 26px;
+    padding: 12px 14px;
     transition: border-color 0.2s ease;
 }
 
@@ -85,35 +291,59 @@ footer {
     border-color: var(--primary);
 }
 
+/* Accessible label, visually hidden */
+
 #question-form label {
-    font-size: 13px;
-    color: var(--muted);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.composer-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
 }
 
 #query {
+    flex: 1;
+    min-width: 0;
     width: 100%;
+    min-height: 44px;
+    max-height: 120px;
     background: transparent;
     border: none;
     color: var(--text);
     font: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 8px 4px;
     outline: none;
-    resize: vertical;
-    min-height: 100px;
+    resize: none;
+    overflow-y: auto;
 }
 
 #query::placeholder {
     color: var(--muted);
 }
 
+/* Submit button */
+
 #submit-button {
-    align-self: flex-end;
+    flex-shrink: 0;
     background: var(--primary);
     color: #202024;
     border: none;
     border-radius: 999px;
-    padding: 10px 24px;
+    padding: 10px 20px;
+    min-height: 42px;
     font: inherit;
+    font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -131,104 +361,14 @@ footer {
     cursor: wait;
 }
 
-#results-panel {
-    margin-top: 40px;
-}
-
-#status-message {
-    color: var(--muted);
-    text-align: center;
-    font-size: 14px;
-}
-
-#status-message:empty {
-    display: none;
-}
-
-#answer-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 28px;
-}
-
-#answer-card h2,
-#citations-panel h2 {
-    margin: 0 0 16px;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-#answer-text {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    line-height: 1.8;
-}
-
-#status-message.is-loading::after {
-    content: "";
-    display: inline-block;
-    width: 1.5em;
-    text-align: left;
-    animation: loading-dots 1.5s steps(1) infinite;
-}
-
-@keyframes loading-dots {
-    0%   { content: ""; }
-    25%  { content: "."; }
-    50%  { content: ".."; }
-    75%  { content: "..."; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #status-message.is-loading::after {
-        animation: none;
-        content: "...";
-    }
-}
-
-#citations-panel {
-    margin-top: 28px;
-}
-
-.citation-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px 22px;
-    margin-bottom: 12px;
-}
-
-.citation-card summary {
-    cursor: pointer;
-    font-size: 13px;
-    color: var(--primary);
-    overflow-wrap: anywhere;
-}
-
-.citation-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-    white-space: pre-wrap;
-}
-
-.citation-card a {
-    color: var(--primary);
-    font-size: 13px;
-    text-decoration: none;
-}
-
-.citation-card a:hover {
-    text-decoration: underline;
-}
+/* Suggested questions */
 
 #suggested-questions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 14px;
 }
 
 .suggestion {
@@ -253,30 +393,97 @@ footer {
     cursor: wait;
 }
 
+/* Footer */
+
+footer {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+#conversation:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Mobile layout */
+
 @media (max-width: 600px) {
     header {
-        padding: 18px 20px;
+        padding: 14px 16px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    header p {
+        font-size: 11px;
+    }
+
+    #new-chat-button {
+        padding: 8px 12px;
     }
 
     main {
-        margin: 48px auto;
-        padding: 0 16px;
+        padding: 0 12px;
     }
 
-    #question-form {
-        padding: 16px;
-        border-radius: 22px;
+    #conversation {
+        padding: 20px 4px;
     }
 
-    #answer-card {
-        padding: 20px;
+    .chat-question {
+        max-width: 92%;
+        padding: 12px 16px;
+    }
+
+    :is(#answer-card, .answer-card) {
+        padding: 18px;
     }
 
     .citation-card {
-        padding: 16px;
+        padding: 14px;
+    }
+
+    #question-form {
+        padding: 10px;
+        border-radius: 22px;
+    }
+
+    .composer-row {
+        gap: 8px;
+    }
+
+    #submit-button {
+        padding: 10px 14px;
+        font-size: 12px;
     }
 
     #suggested-questions {
         gap: 8px;
+    }
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    #status-message.is-loading::after {
+        animation: none;
+        content: "...";
     }
 }
